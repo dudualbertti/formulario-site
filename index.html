@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Briefing do seu site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: acolhedor, claro, profissional — uma conversa guiada, não um formulário burocrático
+   IDEA: uma ficha de anamnese — o cliente é "atendido" etapa por etapa
+   PICTURE: o próprio formulário, uma coluna calma com barra de progresso em segmentos
+   COLOUR and TYPE: branco, verde-folha profundo dominante, rosado de apoio, tangerina como acento; Young Serif + Figtree
+   LAYOUT: faixa de topo verde com título e progresso, cartão único da etapa, navegação fixa embaixo */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1a14);--ink:light-dark(#14231b,#eef4ef);--soft:light-dark(#5b6b62,#a9b8af);
+--deep:light-dark(#1f4d3a,#163a2c);--blush:light-dark(#fde7e1,#2a1f1d);--acc:#ff7a3d;--line:light-dark(#dde5df,#2a3b32);
+--card:light-dark(#ffffff,#122219);--field:light-dark(#f6f8f6,#0f1d16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+.top{background:var(--deep);color:#fff;padding:clamp(28px,5vw,56px) max(5vw,16px) 84px}
+.top .in,.wrap{max-width:760px;margin:0 auto}
+.top h1{font-size:clamp(32px,5vw,46px)}
+.top p{margin:10px 0 0;color:#d6e6dc;max-width:58ch}
+.prog{display:flex;gap:6px;margin-top:26px}
+.prog i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.22);transition:background .3s}
+.prog i.on{background:var(--acc)}.prog i.done{background:#fff}
+.plabel{font-size:14px;color:#d6e6dc;margin-top:8px}
+.wrap{padding:0 max(4vw,12px) 120px;margin-top:-60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,40px);box-shadow:0 18px 40px -24px rgba(20,35,27,.35)}
+.card h2{font-size:clamp(26px,3.4vw,32px)}
+.card .lead{color:var(--soft);margin:6px 0 24px}
+.f{margin:0 0 26px}
+.f>label,.f>.q{display:block;font-weight:600;margin-bottom:8px}
+.f .hint{display:block;font-weight:400;font-size:14px;color:var(--soft);margin-top:2px}
+.req{color:var(--acc);white-space:nowrap}
+input[type=text],input[type=email],input[type=tel],input[type=url],textarea,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+textarea{min-height:104px;resize:vertical}
+input:focus,textarea:focus,select:focus,button:focus-visible,.chip:has(input:focus-visible),.opt:has(input:focus-visible){outline:3px solid color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:2px;border-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;background:var(--field);font-size:15px;user-select:none}
+.chip input,.opt input{position:absolute;opacity:0;pointer-events:none}
+.chip:has(input:checked){background:var(--deep);border-color:var(--deep);color:#fff}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
+.opt{position:relative;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;background:var(--field)}
+.opt b{display:block}.opt span{font-size:14px;color:var(--soft)}
+.opt:has(input:checked){border-color:var(--acc);background:var(--blush);box-shadow:inset 0 0 0 1px var(--acc)}
+.colors{display:flex;gap:14px;flex-wrap:wrap}
+.colors label{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--soft)}
+input[type=color]{width:56px;height:56px;border:1.5px solid var(--line);border-radius:12px;padding:3px;background:var(--field);cursor:pointer}
+.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px}
+.err{color:#d9480f;font-size:14px;margin-top:6px;display:none}
+.f.bad .err{display:block}.f.bad input{border-color:#d9480f}
+.nav{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px max(4vw,12px)}
+.nav .in{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.nav .saved{font-size:13px;color:var(--soft);margin-right:auto}
+button{font:inherit;font-weight:600;min-height:48px;padding:0 22px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.go{background:var(--acc);border-color:var(--acc);color:#1b0f08}
+button[hidden]{display:none}
+.sum{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:16px;white-space:pre-wrap;font-size:14px;max-height:420px;overflow:auto}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.acts a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--deep);color:#fff;font-weight:600;text-decoration:none}
+.note{font-size:14px;color:var(--soft)}
+.badge{display:inline-block;background:var(--blush);color:var(--ink);border-radius:999px;padding:3px 12px;font-size:13px;margin-bottom:10px}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
+@media(max-width:600px){.nav .saved{display:none}.nav button{flex:1}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <h1>Vamos desenhar o seu site</h1>
+  <p>Leva uns 10 minutos. Quanto mais detalhes, mais o site vai ter a sua cara. Suas respostas ficam salvas neste navegador enquanto você preenche.</p>
+  <div class="prog" id="prog"></div>
+  <div class="plabel" id="plabel"></div>
+</div></header>
+<main class="wrap"><form class="card" id="card" novalidate></form></main>
+<nav class="nav"><div class="in">
+  <span class="saved" id="saved"></span>
+  <button type="button" id="back">Voltar</button>
+  <button type="button" class="go" id="next">Continuar</button>
+</div></nav>
+<script>
+{
+/* ===== CONFIGURAÇÃO — troque pelo seu WhatsApp (só números, com DDI 55). Vazio = o cliente escolhe o contato. ===== */
+const WHATS_DESTINO = "5545999320789";
+
+/* ===== Módulos por área: adicione novas áreas aqui ===== */
+const AREAS = {
+  nutricionista:{nome:"Nutricionista",desc:"Consultório, consultoria e dieta online",reg:"CRN (número e região)",
+    espec:["Emagrecimento","Nutrição esportiva","Hipertrofia","Nutrição clínica","Comportamental","Materno-infantil","Gestantes","Vegetariana e vegana","Funcional","Estética","Intolerâncias e alergias","Saúde da mulher","Diabetes e doenças crônicas","Oncológica","Idosos"],
+    serv:["Consulta presencial","Consulta online","Acompanhamento mensal","Planos trimestrais/semestrais","Bioimpedância / avaliação física","Plano alimentar com retorno","Programa em grupo","E-books e cardápios","Palestras e empresas"],
+    extras:["Calculadora de IMC / gasto calórico","Receitas saudáveis","Materiais gratuitos para baixar (isca)","Área do paciente","Integração com app de dieta"],
+    agenda:["WhatsApp","Google Agenda","Calendly","Doctoralia","Plataforma própria de consultas","Ainda não uso nada"],
+    aviso:"Lembre das regras de publicidade do CFN (fotos de antes e depois, promessas de resultado). A gente cuida para o site seguir isso."},
+  estetica:{nome:"Estética",desc:"Clínica, esteticista, harmonização",reg:"Registro profissional (se houver)",
+    espec:["Facial","Corporal","Harmonização","Depilação a laser","Micropigmentação","Massagem","Drenagem","Skincare"],
+    serv:["Procedimentos avulsos","Pacotes","Avaliação gratuita","Assinatura mensal","Cursos"],
+    extras:["Galeria de procedimentos","Vale-presente","Programa de fidelidade"],
+    agenda:["WhatsApp","Google Agenda","Trinks","Avec","Calendly","Ainda não uso nada"],aviso:""},
+  psicologia:{nome:"Psicologia",desc:"Consultório e terapia online",reg:"CRP",
+    espec:["Ansiedade","Depressão","Casal","Infantil","Adolescentes","TCC","Psicanálise","Neuropsicologia","Carreira"],
+    serv:["Sessão presencial","Sessão online","Avaliação psicológica","Grupos","Supervisão"],
+    extras:["Blog com artigos","Materiais gratuitos","Política de sigilo destacada"],
+    agenda:["WhatsApp","Google Agenda","Calendly","Doctoralia","Ainda não uso nada"],aviso:"O site segue as orientações do CFP para publicidade."},
+  advocacia:{nome:"Advocacia",desc:"Escritório ou advogado autônomo",reg:"OAB",
+    espec:["Trabalhista","Previdenciário","Família","Cível","Criminal","Empresarial","Tributário","Consumidor","Imobiliário"],
+    serv:["Consulta","Consultoria mensal","Contratos","Processos","Atendimento online"],
+    extras:["Blog jurídico","Calculadoras (rescisão, etc.)","Área do cliente"],
+    agenda:["WhatsApp","Google Agenda","Calendly","Ainda não uso nada"],aviso:"O site segue o Provimento da OAB sobre publicidade."},
+  personal:{nome:"Personal / Fitness",desc:"Personal trainer, estúdio, consultoria online",reg:"CREF",
+    espec:["Emagrecimento","Hipertrofia","Funcional","Idosos","Gestantes","Corrida","Reabilitação"],
+    serv:["Aula presencial","Consultoria online","Planilhas de treino","Aulas em grupo","Avaliação física"],
+    extras:["Calculadoras fitness","Área do aluno","Venda de planilhas"],
+    agenda:["WhatsApp","Google Agenda","Calendly","App de treino","Ainda não uso nada"],aviso:""},
+  restaurante:{nome:"Restaurante / Delivery",desc:"Restaurante, pizzaria, lanchonete",reg:"",
+    espec:["Pizzaria","Hamburgueria","Japonesa","Brasileira","Doces e confeitaria","Saudável","Cafeteria"],
+    serv:["Salão","Delivery próprio","iFood / apps","Encomendas","Eventos"],
+    extras:["Cardápio digital","Pedido online","Reserva de mesa","Cardápio por QR/NFC"],
+    agenda:["WhatsApp","Sistema de pedidos","iFood","Ainda não uso nada"],aviso:""},
+  outro:{nome:"Outra área",desc:"Conte qual é o seu negócio",reg:"Registro profissional (se houver)",
+    espec:[],serv:[],extras:["Blog","Loja online","Área do cliente"],agenda:["WhatsApp","Google Agenda","Calendly","Ainda não uso nada"],aviso:""}
+};
+
+const C=(...a)=>a; // atalho
+const steps = a => [
+ {t:"Qual é a sua área?",l:"Isso adapta as perguntas para o seu tipo de negócio.",f:[{id:"area",type:"area",req:1}]},
+ {t:"Sobre você",l:"O básico para o site e para eu falar com você.",f:[
+   {id:"nome",label:"Seu nome completo",type:"text",req:1},
+   {id:"marca",label:"Nome que vai aparecer no site",hint:"Ex.: nome profissional, marca ou clínica",type:"text"},
+   ...(a.reg?[{id:"registro",label:a.reg,type:"text"}]:[]),
+   ...(a===AREAS.outro?[{id:"segmento",label:"Qual é o seu negócio?",type:"text",req:1}]:[]),
+   {id:"whats",label:"WhatsApp",type:"tel",req:1,ph:"(00) 00000-0000"},
+   {id:"email",label:"E-mail",type:"email"},
+   {id:"insta",label:"Instagram",type:"text",ph:"@seuperfil"},
+   {id:"cidade",label:"Cidade / bairro de atendimento",type:"text"},
+   {id:"modo",label:"Como você atende?",type:"radio",opts:["Só presencial","Só online","Presencial e online"]},
+   {id:"dominio",label:"Já tem domínio (www.seunome.com.br)?",type:"radio",opts:["Sim, já tenho","Não, preciso de um","Não sei o que é"]},
+   {id:"dominionome",label:"Se já tem ou tem um nome em mente, qual?",type:"text"}]},
+ {t:"O que o site precisa fazer",l:"Pense no que faria o site valer a pena para você.",f:[
+   {id:"objetivo",label:"Objetivo principal",type:"cards",opts:[["Atrair novos clientes","Aparecer no Google e converter visitas"],["Agendamentos","Levar direto para marcar horário"],["Vender online","Planos, produtos ou materiais"],["Autoridade","Mostrar experiência e passar confiança"]]},
+   {id:"objetivos2",label:"Outros objetivos",type:"chips",opts:["Ter um link profissional na bio","Substituir o Linktree","Captar contatos (lista de e-mails)","Divulgar conteúdo","Receber pagamentos","Anunciar no Google/Meta Ads"]},
+   {id:"publico",label:"Quem é o seu cliente ideal?",hint:"Idade, gênero, rotina, o que busca, onde mora…",type:"textarea"},
+   {id:"dor",label:"Qual o principal problema que você resolve para ele?",type:"textarea"}]},
+ {t:"Seus serviços",l:"Marque tudo que você oferece ou quer oferecer.",f:[
+   ...(a.espec.length?[{id:"espec",label:"Especialidades",type:"chips",opts:a.espec}]:[]),
+   ...(a.serv.length?[{id:"serv",label:"Formatos de serviço",type:"chips",opts:a.serv}]:[]),
+   {id:"servoutros",label:"Algum serviço que não está na lista?",type:"text"},
+   {id:"precos",label:"Mostrar preços no site?",type:"radio",opts:["Sim, com valores","Só “a partir de”","Não, só pelo contato"]},
+   {id:"convenio",label:"Atende convênio ou dá recibo para reembolso?",type:"text"},
+   {id:"agenda",label:"Como as pessoas agendam hoje?",type:"chips",opts:a.agenda},
+   {id:"diferencial",label:"O que te diferencia dos outros profissionais?",type:"textarea"}]},
+ {t:"Páginas e recursos",l:"Escolha o que o site vai ter. Não sabe? Deixe em branco que eu sugiro.",f:[
+   {id:"formato",label:"Formato do site",type:"cards",opts:[["Página única","Tudo em uma página, rolando para baixo"],["Site com várias páginas","Menu com páginas separadas"],["Me ajude a decidir",""]]},
+   {id:"paginas",label:"Seções / páginas",type:"chips",opts:["Início","Sobre mim","Serviços","Planos e preços","Como funciona","Depoimentos","Perguntas frequentes","Blog","Loja","Contato","Localização"]},
+   {id:"recursos",label:"Recursos",type:"chips",opts:["Botão de WhatsApp","Agendamento online","Pagamento online (Pix/cartão)","Formulário de contato","Feed do Instagram","Mapa","Newsletter","Pixel do Meta / Google Analytics","Aviso de cookies (LGPD)",...a.extras]}]},
+ {t:"Identidade visual",l:"Como você quer que as pessoas se sintam ao entrar no site.",f:[
+   {id:"logo",label:"Já tem logo?",type:"radio",opts:["Sim","Não, preciso de um","Tenho, mas quero refazer"]},
+   {id:"cores",label:"Cores da marca",hint:"Toque nos quadrados para escolher. Se não tiver, ignore.",type:"colors"},
+   {id:"estilo",label:"Estilo que mais combina com você",type:"cards",opts:[["Clean e minimalista","Muito branco, poucos elementos"],["Acolhedor","Tons suaves, sensação de cuidado"],["Sofisticado","Elegante, premium"],["Moderno e vibrante","Cores fortes, energia"],["Natural / orgânico","Texturas, tons terrosos e verdes"],["Esportivo","Dinâmico e impactante"]]},
+   {id:"fotos",label:"Tem fotos profissionais suas / do espaço?",type:"radio",opts:["Sim","Algumas","Não, vou providenciar","Usar imagens de banco"]},
+   {id:"refs",label:"Sites ou perfis que você acha bonitos",hint:"Cole os links e diga o que gosta em cada um",type:"textarea"},
+   {id:"naogosta",label:"Algo que você NÃO quer de jeito nenhum?",type:"textarea"}]},
+ {t:"Conteúdo e prazos",l:"Últimos detalhes.",f:[
+   {id:"textos",label:"Quem vai escrever os textos?",type:"radio",opts:["Eu mando os textos","Quero que vocês escrevam","Juntos: eu passo a ideia, vocês redigem"]},
+   {id:"depo",label:"Tem depoimentos de clientes autorizados para usar?",type:"radio",opts:["Sim","Posso conseguir","Não"]},
+   {id:"bio",label:"Fale um pouco da sua trajetória",hint:"Formação, tempo de atuação, cursos, por que escolheu a área",type:"textarea"},
+   {id:"prazo",label:"Para quando você precisa do site?",type:"radio",opts:["O quanto antes","Em até 30 dias","Sem pressa"]},
+   {id:"obs",label:"Algo mais que eu deveria saber?",type:"textarea"},
+   ...(a.aviso?[{id:"_aviso",type:"note",text:a.aviso}]:[])]}
+];
+
+let data={}, i=0;
+try{data=JSON.parse(localStorage.getItem("briefing")||"{}")}catch(e){}
+const hashArea=(location.hash||"").slice(1);
+if(AREAS[hashArea]){data.area=hashArea}
+const area=()=>AREAS[data.area]||AREAS.nutricionista;
+const start=AREAS[hashArea]?1:0; i=start;
+const S=()=>steps(area());
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const card=document.getElementById("card"),prog=document.getElementById("prog"),plabel=document.getElementById("plabel");
+const back=document.getElementById("back"),next=document.getElementById("next"),saved=document.getElementById("saved");
+
+function save(){try{localStorage.setItem("briefing",JSON.stringify(data));saved.textContent="Rascunho salvo"}catch(e){}}
+function field(f){
+  const v=data[f.id], lab=`${esc(f.label||"")}${f.req?' <span class="req">*</span>':""}${f.hint?`<span class="hint">${esc(f.hint)}</span>`:""}`;
+  if(f.type==="note")return `<p class="note">${esc(f.text)}</p>`;
+  if(f.type==="area")return `<div class="f" data-f="area"><div class="areas">${Object.entries(AREAS).map(([k,a])=>`<label class="opt"><input type="radio" name="area" value="${k}" ${data.area===k?"checked":""}><b>${esc(a.nome)}</b><span>${esc(a.desc)}</span></label>`).join("")}</div><div class="err">Escolha uma área</div></div>`;
+  if(["text","email","tel","url"].includes(f.type))return `<div class="f" data-f="${f.id}"><label for="${f.id}">${lab}</label><input type="${f.type}" id="${f.id}" name="${f.id}" value="${esc(v)}" placeholder="${esc(f.ph||"")}"><div class="err">Preencha este campo</div></div>`;
+  if(f.type==="textarea")return `<div class="f" data-f="${f.id}"><label for="${f.id}">${lab}</label><textarea id="${f.id}" name="${f.id}">${esc(v)}</textarea></div>`;
+  if(f.type==="chips"||f.type==="radio"){const multi=f.type==="chips",arr=multi?(v||[]):[v];
+    return `<div class="f" data-f="${f.id}"><span class="q">${lab}</span><div class="chips">${f.opts.map(o=>`<label class="chip"><input type="${multi?"checkbox":"radio"}" name="${f.id}" value="${esc(o)}" ${arr.includes(o)?"checked":""}>${esc(o)}</label>`).join("")}</div></div>`}
+  if(f.type==="cards")return `<div class="f" data-f="${f.id}"><span class="q">${lab}</span><div class="opts">${f.opts.map(([o,d])=>`<label class="opt"><input type="radio" name="${f.id}" value="${esc(o)}" ${v===o?"checked":""}><b>${esc(o)}</b>${d?`<span>${esc(d)}</span>`:""}</label>`).join("")}</div></div>`;
+  if(f.type==="colors"){const c=v||[];return `<div class="f" data-f="cores"><span class="q">${lab}</span><div class="colors">${["Principal","Apoio","Destaque"].map((n,k)=>`<label><input type="color" name="cores" data-k="${k}" value="${esc(c[k]||["#1f4d3a","#fde7e1","#ff7a3d"][k])}">${n}</label>`).join("")}</div><label class="chip" style="margin-top:10px"><input type="checkbox" name="semcor" ${data.semcor?"checked":""}>Ainda não tenho cores definidas</label></div>`}
+  return "";
+}
+function render(){
+  const st=S(), total=st.length;
+  prog.innerHTML=Array.from({length:total+1},(_,k)=>`<i class="${k<i?"done":k===i?"on":""}"></i>`).join("");
+  if(i>=total){return renderEnd()}
+  plabel.textContent=`Etapa ${i+1} de ${total} · ${area().nome}`;
+  const s=st[i];
+  card.innerHTML=`${i>0?`<span class="badge">${esc(area().nome)}</span>`:""}<h2>${esc(s.t)}</h2><p class="lead">${esc(s.l)}</p>${s.f.map(field).join("")}`;
+  back.hidden=i<=start&&!(i===1&&start===0); back.hidden=i===0||(i===start&&start>0);
+  next.hidden=false; next.textContent=i===total-1?"Ver resumo":"Continuar";
+}
+function collect(){
+  card.querySelectorAll("input,textarea").forEach(el=>{
+    const n=el.name;if(!n)return;
+    if(el.type==="checkbox"&&n==="semcor"){data.semcor=el.checked}
+    else if(el.type==="checkbox"){data[n]=[...card.querySelectorAll(`input[name="${n}"]:checked`)].map(x=>x.value)}
+    else if(el.type==="radio"){const c=card.querySelector(`input[name="${n}"]:checked`);if(c)data[n]=c.value}
+    else if(el.type==="color"){(data.cores=data.cores||[])[+el.dataset.k]=el.value}
+    else data[n]=el.value.trim();
+  });save();
+}
+function valid(){
+  let ok=true;S()[i].f.filter(f=>f.req).forEach(f=>{const box=card.querySelector(`[data-f="${f.id}"]`),v=data[f.id];const bad=!v||!String(v).trim();box&&box.classList.toggle("bad",bad);if(bad)ok=false});
+  if(!ok){const b=card.querySelector(".bad");b&&b.scrollIntoView({behavior:"smooth",block:"center"})}
+  return ok;
+}
+function summary(){
+  const lines=[`BRIEFING DE SITE — ${area().nome.toUpperCase()}`,""];
+  S().slice(1).forEach(s=>{lines.push(`■ ${s.t.toUpperCase()}`);s.f.forEach(f=>{
+    if(f.type==="note")return;let v=data[f.id];
+    if(f.type==="colors")v=data.semcor?"Ainda não definidas":(v||[]).filter(Boolean).join(", ");
+    if(Array.isArray(v))v=v.join(", ");
+    if(v&&String(v).trim())lines.push(`${f.label}: ${v}`)});lines.push("")});
+  return lines.join("\n").trim();
+}
+function renderEnd(){
+  const txt=summary(), wa=`https://wa.me/${WHATS_DESTINO}?text=${encodeURIComponent(txt)}`;
+  plabel.textContent="Pronto!";
+  card.innerHTML=`<h2>Obrigado! Agora é só enviar</h2><p class="lead">Confira o resumo abaixo. Envie pelo WhatsApp ou copie e cole na nossa conversa.</p>
+  <div class="acts"><a href="${esc(wa)}" target="_blank" rel="noopener">Enviar pelo WhatsApp</a><button type="button" id="copy">Copiar respostas</button></div>
+  <p class="note" id="copied" aria-live="polite"></p><div class="sum" id="sum"></div>
+  <p class="note">Se o botão do WhatsApp não abrir, use “Copiar respostas” e cole no chat. Quer mudar algo? Toque em Voltar.</p>`;
+  document.getElementById("sum").textContent=txt;
+  document.getElementById("copy").addEventListener("click",async()=>{const m=document.getElementById("copied");
+    try{await navigator.clipboard.writeText(txt);m.textContent="Copiado! Agora cole no WhatsApp ou e-mail."}
+    catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById("sum"));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);m.textContent="Texto selecionado — use Ctrl+C (ou Copiar no celular)."}});
+  back.hidden=false; next.hidden=true;
+}
+next.addEventListener("click",()=>{collect();if(!valid())return;i++;render();scrollTo({top:0,behavior:"smooth"})});
+back.addEventListener("click",()=>{if(i<S().length)collect();i=Math.max(0,i-1);render();scrollTo({top:0,behavior:"smooth"})});
+card.addEventListener("change",e=>{if(e.target.name==="area"){data.area=e.target.value;save()}});
+card.addEventListener("submit",e=>e.preventDefault());
+render();
+}
+</script>
+</body>
+</html>
